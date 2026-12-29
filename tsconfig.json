@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "types": [],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "outFile": "public/app.js",
+    "noEmitOnError": true
+  },
+  "include": ["frontend/*.ts"]
+}

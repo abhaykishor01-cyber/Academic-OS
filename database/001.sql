@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS owner(id integer primary key check(id=1),salt text,secret text,preferences text not null);
+CREATE TABLE IF NOT EXISTS sessions(token text primary key,expiry bigint not null);
+CREATE TABLE IF NOT EXISTS courses(id text primary key,name text not null,details text not null,updated bigint);
+CREATE TABLE IF NOT EXISTS documents(id text primary key,course text references courses(id) on delete cascade,name text,kind text,unit text,professor text,digest text,ext text,status text,total integer,error text,created bigint,updated bigint,unique(course,digest));
+CREATE TABLE IF NOT EXISTS pages(doc text references documents(id) on delete cascade,n integer,body text,outline text,uncertain int,annotation text,stage text,mapping text default '',primary key(doc,n));
+CREATE TABLE IF NOT EXISTS entries(id text primary key,course text references courses(id) on delete cascade,doc text references documents(id) on delete cascade,n integer,mode text,question text,answer text,thread text,metadata text,created bigint);
+CREATE TABLE IF NOT EXISTS sources(entry text references entries(id) on delete cascade,doc text references documents(id) on delete cascade,n integer,primary key(entry,doc,n));
+CREATE TABLE IF NOT EXISTS jobs(id text primary key,doc text references documents(id) on delete cascade,status text,created bigint);
+CREATE INDEX IF NOT EXISTS course_docs ON documents(course);
+CREATE INDEX IF NOT EXISTS course_entries ON entries(course,created);
+CREATE INDEX IF NOT EXISTS conversation ON entries(thread,created);
+CREATE INDEX IF NOT EXISTS source_index ON sources(doc);
